@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartInvest | Invest Smart</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Smart<span>Invest</span></div>
+        <div class="nav-links">
+            <a href="#" onclick="showPage('home')">Home</a>
+            <a href="#" onclick="showPage('market')">Market</a>
+            <a href="#" onclick="showPage('academy')">Academy</a>
+            <a href="#" id="nav-dashboard" style="display:none;" onclick="showPage('dashboard')">Dashboard</a>
+            <button class="btn-main" id="nav-signup-btn" onclick="showPage('signup')">Sign Up</button>
+        </div>
+    </nav>
+
+    <!-- LANDING PAGE -->
+    <main id="home" class="page active">
+        <section class="hero">
+            <h1>SmartInvest – Invest Smart, <span class="highlight">Start Small</span></h1>
+            <p>Pakistan's most beginner-friendly platform to learn and grow your wealth.</p>
+            <button class="btn-main" onclick="showPage('signup')">Start Investing Now</button>
+        </section>
+
+        <section class="features">
+            <div class="feat-card"><i class="fas fa-leaf"></i><h3>Simple Investing</h3><p>Start with just PKR 1,000.</p></div>
+            <div class="feat-card"><i class="fas fa-graduation-cap"></i><h3>Academy</h3><p>Learn while you earn.</p></div>
+            <div class="feat-card"><i class="fas fa-shield-alt"></i><h3>Secure</h3><p>Direct bank linkage.</p></div>
+        </section>
+    </main>
+
+    <!-- MARKET PAGE (VIEW ONLY) -->
+    <section id="market" class="page">
+        <div class="container">
+            <h2 class="navy-text">Market Overview</h2>
+            <p>Live rates from PSX. Sign up to start your investment journey.</p>
+            <div id="market-list-view" class="market-table"></div>
+        </div>
+    </section>
+
+    <!-- ACADEMY (Knowledge Levels) -->
+<section id="academy" class="page">
+    <div class="container">
+        <h1 class="navy-text" style="text-align: center; margin-bottom: 40px;">Smart Academy</h1>
+        <div class="academy-grid" style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+            
+            <!-- Level 1: Free -->
+            <div class="module-card academy-card">
+                <span class="badge-tag">Free</span>
+                <h3>Starter</h3>
+                <h2 class="price-val">PKR 0</h2>
+                <p>Perfect for absolute beginners to understand the basics.</p>
+                <hr style="margin: 15px 0; border: 0; border-top: 1px solid #eee;">
+                <ul style="list-style: none; padding: 0;">
+                    <li><i class="fas fa-check-circle" style="color: #00ffa3;"></i> What is a Stock?</li>
+                    <li><i class="fas fa-check-circle" style="color: #00ffa3;"></i> Intro to PSX</li>
+                    <li><i class="fas fa-check-circle" style="color: #00ffa3;"></i> Power of Compounding</li>
+                </ul>
+                <button class="btn-main" style="width: 100%; margin-top: 20px;" onclick="alert('Accessing Starter Lessons...')">Get Started</button>
+            </div>
+
+            <!-- Level 2: Go (Most Popular) -->
+            <div class="module-card academy-card popular" style="border: 2px solid #00ffa3; transform: scale(1.05);">
+                <div style="text-align: right;"><span class="badge-tag" style="background: #00ffa3; color: #0d1b2a;">POPULAR</span></div>
+                <h3>Investor Go</h3>
+                <h2 class="price-val">PKR 1,400</h2>
+                <p>Deep dive into technical analysis and market trends.</p>
+                <hr style="margin: 15px 0; border: 0; border-top: 1px solid #eee;">
+                <ul style="list-style: none; padding: 0;">
+                    <li><i class="fas fa-check-circle" style="color: #00ffa3;"></i> Financial Ratios (ROCE/PE)</li>
+                    <li><i class="fas fa-check-circle" style="color: #00ffa3;"></i> Reading Candlesticks</li>
+                    <li><i class="fas fa-check-circle" style="color: #00ffa3;"></i> Portfolio Rebalancing</li>
+                </ul>
+                <button class="btn-main" style="width: 100%; margin-top: 20px;">Upgrade to Go</button>
+            </div>
+
+            <!-- Level 3: Plus -->
+            <div class="module-card academy-card">
+                <span class="badge-tag">Plus</span>
+                <h3>Pro Trader</h3>
+                <h2 class="price-val">PKR 5,700</h2>
+                <p>Unlock professional-grade tools and risk management.</p>
+                <hr style="margin: 15px 0; border: 0; border-top: 1px solid #eee;">
+                <ul style="list-style: none; padding: 0;">
+                    <li><i class="fas fa-check-circle" style="color: #00ffa3;"></i> Derivatives & Options</li>
+                    <li><i class="fas fa-check-circle" style="color: #00ffa3;"></i> Hedging Strategies</li>
+                    <li><i class="fas fa-check-circle" style="color: #00ffa3;"></i> Arbitrage Opportunities</li>
+                </ul>
+                <button class="btn-main" style="width: 100%; margin-top: 20px;">Unlock Full Access</button>
+            </div>
+
+        </div>
+    </div>
+</section>
+    <!-- SIGN UP / REGISTRATION -->
+<section id="signup" class="page">
+    <div class="auth-card glass" style="max-width: 500px; margin: auto; padding: 30px; border-radius: 20px;">
+        <div id="auth-content">
+            <h2 class="navy-text" style="font-size: 2rem; margin-bottom: 20px;">Create Account</h2>
+            <div class="input-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <input type="text" id="reg-name" placeholder="Full Name" class="f-input" style="grid-column: span 2;">
+                <input type="number" id="reg-age" placeholder="Age" class="f-input">
+                <!-- Phone Number Added Here -->
+                <input type="tel" id="reg-phone" placeholder="Mobile Number" class="f-input">
+                <input type="email" id="reg-email" placeholder="Email Address" class="f-input" style="grid-column: span 2;">
+                <input type="text" id="reg-cnic" placeholder="CNIC (42101-XXXXXXX-X)" class="f-input" style="grid-column: span 2;">
+            </div>
+            <button class="btn-main" style="width: 100%; margin-top: 20px;" onclick="goToOTP()">Register Now</button>
+        </div>
+    </div>
+</section>
+<!-- BANK / WALLET LINKAGE (KYC Step 1.8) -->
+<section id="payment-link" class="page">
+    <div class="auth-card glass" style="max-width: 450px; margin: auto; padding: 30px; border-radius: 20px;">
+        <h2 class="navy-text" style="text-align: center;">Link Your Bank</h2>
+        <p style="font-size: 0.9rem; color: gray; margin-bottom: 20px; text-align: center;">Choose your primary source of funds for trading.</p>
+
+        <div class="input-grid" style="display: grid; gap: 15px;">
+            <label style="font-weight: bold; margin-bottom: -10px;">Select Bank/Wallet</label>
+            <select id="bank-name" class="f-input" style="width: 100%; padding: 10px;">
+                <option value="">-- Choose Option --</option>
+                <option value="Meezan Bank">Meezan Bank</option>
+                <option value="JS Bank">JS Bank</option>
+                <option value="Habib Metro">Habib Metro</option>
+                <option value="EasyPaisa">EasyPaisa</option>
+                <option value="JazzCash">JazzCash</option>
+            </select>
+
+            <label style="font-weight: bold; margin-bottom: -10px;">Account/IBAN Number</label>
+            <input type="text" id="acc-number" placeholder="Enter Account or IBAN" class="f-input">
+        </div>
+
+        <button class="btn-main" style="width: 100%; margin-top: 25px;" onclick="verifyBank()">Link & Continue</button>
+    </div>
+</section>
+<!-- OTP VERIFICATION (KYC Step 1.5) -->
+<section id="otp-screen" class="page">
+    <div class="auth-card glass" style="max-width: 400px; margin: auto; padding: 30px; border-radius: 20px; text-align: center;">
+        <h2 class="navy-text">Verify Your Number</h2>
+        <p style="font-size: 0.9rem; color: gray; margin-bottom: 20px;">Enter the 4-digit code sent to your mobile number for verification.</p>
+        
+        <div style="display: flex; gap: 10px; justify-content: center; margin-bottom: 20px;">
+            <input type="text" maxlength="1" class="f-input" style="width: 50px; text-align: center; font-size: 1.5rem;">
+            <input type="text" maxlength="1" class="f-input" style="width: 50px; text-align: center; font-size: 1.5rem;">
+            <input type="text" maxlength="1" class="f-input" style="width: 50px; text-align: center; font-size: 1.5rem;">
+            <input type="text" maxlength="1" class="f-input" style="width: 50px; text-align: center; font-size: 1.5rem;">
+        </div>
+
+        <button class="btn-main" style="width: 100%;" onclick="verifyOTP()">Verify & Continue</button>
+        <p style="margin-top: 15px; font-size: 0.8rem;">Didn't receive code? <a href="#" style="color: #00ffa3;">Resend OTP</a></p>
+    </div>
+</section>
+
+    <!-- BROKER SELECTION (KYC Step 2) -->
+<section id="broker-selection" class="page">
+    <div class="container" style="max-width: 600px; text-align: center;">
+        <h2 class="navy-text">Select Your Broker</h2>
+        <p style="margin-bottom: 30px;">To trade on PSX, you need a registered broker. Choose one to link your account.</p>
+        
+        <div class="broker-grid" style="display: grid; gap: 15px;">
+            <div class="glass broker-card" onclick="completeKYC('AKD Securities')" style="cursor:pointer; padding: 20px; display: flex; justify-content: space-between; align-items: center;">
+                <span><strong>AKD Securities</strong></span>
+                <span class="badge" style="background: #e0fcf0; color: #28a745; padding: 5px 10px; border-radius: 5px;">Active</span>
+            </div>
+            <div class="glass broker-card" onclick="completeKYC('KTrade')" style="cursor:pointer; padding: 20px; display: flex; justify-content: space-between; align-items: center;">
+                <span><strong>KTrade Securities</strong></span>
+                <span class="badge" style="background: #e0fcf0; color: #28a745; padding: 5px 10px; border-radius: 5px;">Active</span>
+            </div>
+            <div class="glass broker-card" onclick="completeKYC('Arif Habib Ltd')" style="cursor:pointer; padding: 20px; display: flex; justify-content: space-between; align-items: center;">
+                <span><strong>Arif Habib Limited</strong></span>
+                <span class="badge" style="background: #e0fcf0; color: #28a745; padding: 5px 10px; border-radius: 5px;">Active</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- DASHBOARD (POST SIGNUP) -->
+    <section id="dashboard" class="page">
+        <div class="container">
+            <div class="portfolio-summary glass">
+                <p>Total Portfolio Value</p>
+                <h1 id="total-portfolio-val" class="navy-text">PKR 0.00</h1>
+            </div>
+            
+            <h2 class="navy-text" style="margin-top:30px;">Select a Stock to Invest</h2>
+            <div id="dashboard-stock-list" class="market-table"></div>
+
+            <!-- Trade Panel (Hidden until stock selected) -->
+            <div id="trade-panel" class="trade-container" style="display:none; margin-top:40px;">
+                <div class="chart-box glass">
+                    <h3 id="selected-stock-title">Stock Name</h3>
+                    <canvas id="dashboardChart"></canvas>
+                </div>
+                <div class="action-box glass">
+                    <h3>Invest Now</h3>
+                    <label>Amount (Min PKR 1,000)</label>
+                    <input type="number" id="invest-amount" placeholder="1000" class="f-input">
+                    <button class="btn-main" onclick="confirmInvestment()">Confirm Investment</button>
+                </div>
+            </div>
+
+            <h2 class="navy-text" style="margin-top:40px;">My Holdings</h2>
+            <div id="holdings-container" class="market-table">
+                <p style="padding:20px; color:gray;">No investments yet.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer style="background: #0d1b2a; color: white; padding: 50px 20px 20px 20px; margin-top: 50px; border-top: 2px solid #00ffa3;">
+    <div class="footer-container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; max-width: 1200px; margin: auto;">
+        
+        <!-- 1. About Section -->
+        <div>
+            <h3 style="color: #00ffa3;">SmartInvest</h3>
+            <p style="font-size: 0.9rem; line-height: 1.6; color: #b0b0b0;">
+                SmartInvest is a beginner-friendly investment platform designed to help you navigate the Pakistan Stock Exchange with ease. Simple. Secure. Smart.
+            </p>
+        </div>
+
+        <!-- 2. Quick Links -->
+        <div>
+            <h4 style="margin-bottom: 15px;">Quick Links</h4>
+            <ul style="list-style: none; padding: 0; font-size: 0.9rem; line-height: 2;">
+                <li><a href="#" onclick="showPage('market')" style="color: #b0b0b0; text-decoration: none;">Market Analysis</a></li>
+                <li><a href="#" style="color: #b0b0b0; text-decoration: none;">Academy</a></li>
+                <li><a href="#" onclick="showPage('signup')" style="color: #b0b0b0; text-decoration: none;">Register Now</a></li>
+            </ul>
+        </div>
+
+        <!-- 3. Contact Info -->
+        <div>
+            <h4 style="margin-bottom: 15px;">Contact Us</h4>
+            <p style="font-size: 0.9rem; color: #b0b0b0;">
+                📧 support@smartinvest.pk<br>
+                📞 +92 300 1234567<br>
+                📍 I.I Chundrigar Road, Karachi
+            </p>
+        </div>
+
+        <!-- 4. Legal & Social -->
+        <div>
+            <h4 style="margin-bottom: 15px;">Follow Us</h4>
+            <div style="font-size: 1.5rem; display: flex; gap: 15px; margin-bottom: 15px;">
+                <i class="fab fa-instagram" style="color: #00ffa3; cursor: pointer;"></i>
+                <i class="fab fa-linkedin" style="color: #00ffa3; cursor: pointer;"></i>
+                <i class="fab fa-facebook" style="color: #00ffa3; cursor: pointer;"></i>
+            </div>
+            <h4 style="margin-bottom: 10px;">Legal</h4>
+            <div style="font-size: 0.8rem; color: #b0b0b0;">
+                <a href="#" style="color: #b0b0b0;">Privacy Policy</a> | 
+                <a href="#" style="color: #b0b0b0;">Terms of Use</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. Risk Disclaimer (Teacher Special) -->
+    <div style="max-width: 1200px; margin: 30px auto 0 auto; padding-top: 20px; border-top: 1px solid #1b263b; text-align: center;">
+        <p style="font-size: 0.75rem; color: #888; font-style: italic;">
+            <strong>Risk Disclaimer:</strong> Stock market investments are subject to market risks. Past performance is not indicative of future results. Please read all scheme-related documents carefully before investing.
+        </p>
+    </div>
+
+    <!-- 6. Copyright -->
+    <div style="text-align: center; margin-top: 20px; font-size: 0.8rem; color: #666;">
+        © 2026 SmartInvest. All rights reserved.
+    </div>
+</footer>
+
+    <script src="script.js"></script>
+</body>
+<!-- INFO POPUP MODAL -->
+<div id="infoModal" class="modal-overlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); z-index:1000; display:flex; align-items:center; justify-content:center;">
+    <div class="glass" style="max-width: 400px; padding: 30px; border-radius: 20px; text-align: center; position:relative;">
+        <span onclick="closePopup()" style="position:absolute; top:10px; right:20px; cursor:pointer; font-size:1.5rem;">&times;</span>
+        <div id="modal-icon" style="font-size: 3rem; color: #00ffa3; margin-bottom: 15px;"></div>
+        <h3 id="modal-title" class="navy-text"></h3>
+        <p id="modal-text" style="color: gray; margin-bottom: 20px;"></p>
+        <button class="btn-main" onclick="closePopup()" style="width: 100%;">Got It!</button>
+    </div>
+</div>
+</html>
